@@ -1,0 +1,359 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f7f5f2;
+  --card-bg: #ffffff;
+  --text: #3d3942;
+  --text-muted: #948f99;
+  --border: #e6e2dc;
+  --input-border: #d4d0c9;
+  --now: #c88b6a;
+  --now-bg: #fef5ef;
+  --soon: #5d9b7c;
+  --soon-bg: #f0faf4;
+  --later: #5d83a8;
+  --later-bg: #f0f6fc;
+  --danger: #d96b6b;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+}
+
+.add-bar {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.add-bar input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 15px;
+  border: 1.5px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-bar input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-color: var(--text-muted);
+}
+
+.add-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-bar button {
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  background: var(--text);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.add-bar button:hover {
+  opacity: 0.85;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.column {
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  padding: 20px;
+  min-height: 300px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.column:hover {
+  border-color: #d0ccc5;
+}
+
+.column-heading {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid transparent;
+  outline: none;
+}
+
+.column-heading:focus {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.column-now .column-heading {
+  color: var(--now);
+  border-bottom-color: var(--now);
+}
+
+.column-soon .column-heading {
+  color: var(--soon);
+  border-bottom-color: var(--soon);
+}
+
+.column-later .column-heading {
+  color: var(--later);
+  border-bottom-color: var(--later);
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 32px 0;
+  user-select: none;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: grab;
+  transition: box-shadow 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-color: #d0ccc5;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.4;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.card-move {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  text-align-last: center;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.card-move:hover {
+  border-color: var(--text-muted);
+}
+
+.card-move:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.column-now .card-move {
+  background: var(--now-bg);
+  color: var(--now);
+  border-color: transparent;
+}
+
+.column-now .card-move:hover {
+  border-color: var(--now);
+}
+
+.column-soon .card-move {
+  background: var(--soon-bg);
+  color: var(--soon);
+  border-color: transparent;
+}
+
+.column-soon .card-move:hover {
+  border-color: var(--soon);
+}
+
+.column-later .card-move {
+  background: var(--later-bg);
+  color: var(--later);
+  border-color: transparent;
+}
+
+.column-later .card-move:hover {
+  border-color: var(--later);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.card-time:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.card-delete {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.card-delete:hover {
+  color: var(--danger);
+  background: #fef0f0;
+}
+
+.card-delete:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+
+.error-boundary {
+  text-align: center;
+  padding: 64px 24px;
+}
+
+.error-boundary h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.error-boundary p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.error-boundary button {
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  background: var(--text);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.error-boundary button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    padding: 20px 16px 48px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+}
